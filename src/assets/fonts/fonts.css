@@ -1,0 +1,6 @@
+/* Font families (loaded from Google Fonts in index.html), read by the @theme tokens in globals.css. */
+:root {
+  --font-geist-sans: 'Geist';
+  --font-geist-mono: 'Geist Mono';
+  --font-instrument-serif: 'Instrument Serif';
+}

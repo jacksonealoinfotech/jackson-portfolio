@@ -1,0 +1,244 @@
+@import 'tailwindcss';
+/* Template UI-kit tokens (used by the shared ErrorBoundary / components in src/components). */
+@import './variables.css';
+@import './theme.css';
+
+/* ─────────────────────────────────────────────────────────────
+   Design system — tokens
+   Edit colours here; every component reads from these tokens.
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --color-ink-950: #08090d; /* page background */
+  --color-ink-900: #101218; /* secondary background */
+  --color-ink-800: #151821; /* cards */
+  --color-ink-700: #1c202b; /* raised elements */
+  --color-fg: #f5f5f7; /* primary text */
+  --color-muted: #969ba8; /* secondary text */
+  --color-subtle: #6b7080; /* tertiary text (large / decorative only) */
+  --color-violet: #8b5cf6; /* accent */
+  --color-violet-soft: #a78bfa;
+  --color-sky: #38bdf8; /* secondary accent */
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.14);
+
+  /* light ("paper") sections */
+  --color-paper: #f3f2ef;
+  --color-paper-2: #e9e7e2;
+  --color-paper-ink: #0b0c10;
+  --color-paper-muted: #545966;
+  --color-paper-line: rgb(11 12 16 / 0.1);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-pulse-dot: pulse-dot 2.4s var(--ease-out-expo) infinite;
+  --animate-aurora: aurora 18s ease-in-out infinite alternate;
+  --animate-blink: blink 1s steps(1) infinite;
+  --animate-dash: dash 3s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes pulse-dot {
+    0% {
+      box-shadow: 0 0 0 0 rgb(74 222 128 / 0.55);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 10px rgb(74 222 128 / 0);
+    }
+  }
+  @keyframes aurora {
+    0% {
+      transform: translate3d(-10%, -6%, 0) rotate(0deg) scale(1);
+    }
+    50% {
+      transform: translate3d(8%, 4%, 0) rotate(12deg) scale(1.12);
+    }
+    100% {
+      transform: translate3d(-4%, 8%, 0) rotate(-8deg) scale(0.96);
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -40;
+    }
+  }
+}
+
+/* ───────────────────────────── base ───────────────────────────── */
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-ink-950);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+  ::selection {
+    background: rgb(139 92 246 / 0.45);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sky);
+    outline-offset: 3px;
+  }
+  /* hide native cursor only while the custom cursor is mounted */
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Lenis recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ─────────────────────────── utilities ─────────────────────────── */
+@utility container-page {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility section-pad {
+  padding-block: clamp(5.5rem, 12vw, 10rem);
+}
+
+/* fine technical grid */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+@utility bg-grid-paper {
+  background-image:
+    linear-gradient(to right, rgb(11 12 16 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(11 12 16 / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+@utility bg-dots {
+  background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+@utility mask-fade-y {
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+@utility mask-radial {
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 72%);
+}
+
+@utility glass {
+  background: rgb(21 24 33 / 0.55);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--color-line);
+}
+
+@utility text-gradient {
+  background: linear-gradient(100deg, #f5f5f7 10%, #c4b5fd 45%, #7dd3fc 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.18);
+}
+
+/* eyebrow / technical label */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Thin animated border (conic sweep) shown on hover / focus */
+@property --sweep {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes sweep {
+  to {
+    --sweep: 360deg;
+  }
+}
+@utility border-sweep {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--sweep),
+      transparent 0deg,
+      rgb(139 92 246 / 0.9) 60deg,
+      rgb(56 189 248 / 0.9) 110deg,
+      transparent 170deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-out-expo);
+    animation: sweep 4s linear infinite;
+    pointer-events: none;
+    z-index: 2;
+  }
+  &:hover::before,
+  &:focus-within::before {
+    opacity: 1;
+  }
+}
+
+/* ─────────────────────── reduced motion ─────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
