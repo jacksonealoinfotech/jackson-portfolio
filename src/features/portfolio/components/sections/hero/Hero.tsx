@@ -1,8 +1,9 @@
-import { ArrowDownRight, ArrowDownToLine, MapPin } from 'lucide-react';
+import { ArrowDownRight, ChevronDown, MapPin } from 'lucide-react';
 
 import { AvailabilityBadge } from '@/features/portfolio/components/ui/AvailabilityBadge';
 import { SocialIcon } from '@/features/portfolio/components/ui/Icons';
 import { MagneticButton } from '@/features/portfolio/components/ui/MagneticButton';
+import { ResumeMenu } from '@/features/portfolio/components/ui/ResumeMenu';
 import { Reveal } from '@/features/portfolio/components/ui/Reveal';
 import { SplitText } from '@/features/portfolio/components/ui/SplitText';
 import { HeroVisual } from '@/features/portfolio/components/visuals/HeroVisual';
@@ -86,10 +87,22 @@ export function Hero() {
               <ArrowDownRight className="size-4 transition-transform duration-500 group-hover/btn:rotate-[-45deg]" />
             </MagneticButton>
             {siteConfig.resumeUrl && (
-              <MagneticButton href={siteConfig.resumeUrl} download variant="secondary">
-                Download Resume
-                <ArrowDownToLine className="size-4" />
-              </MagneticButton>
+              <ResumeMenu
+                url={siteConfig.resumeUrl}
+                trigger={({ onClick, expanded, menuId }) => (
+                  <MagneticButton
+                    onClick={onClick}
+                    ariaExpanded={expanded}
+                    ariaControls={menuId}
+                    variant="secondary"
+                  >
+                    Resume
+                    <ChevronDown
+                      className={`size-4 transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`}
+                    />
+                  </MagneticButton>
+                )}
+              />
             )}
             <ul className="ml-1 flex items-center gap-1" aria-label="Social links">
               {socialLinks.map((s) => (

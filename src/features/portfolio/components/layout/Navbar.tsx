@@ -1,4 +1,4 @@
-import { ArrowDownToLine, ArrowUpRight } from 'lucide-react';
+import { ArrowDownToLine, ChevronDown, Eye } from 'lucide-react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { type MouseEvent, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -10,6 +10,7 @@ import { EASE_IN_OUT, EASE_OUT } from '@/features/portfolio/lib/motion';
 import { cn, pad } from '@/features/portfolio/lib/utils';
 
 import { SocialIcon } from '../ui/Icons';
+import { ResumeMenu } from '../ui/ResumeMenu';
 import { Logo } from './Logo';
 import { useSmoothScroll } from './SmoothScroll';
 
@@ -126,15 +127,28 @@ export function Navbar() {
 
           <div className="flex items-center gap-2">
             {siteConfig.resumeUrl && (
-              <a
-                href={siteConfig.resumeUrl}
-                download
-                className="hidden h-10 items-center gap-2 rounded-full bg-fg px-4 text-[13px] font-medium text-ink-950 transition-colors hover:bg-white sm:inline-flex"
-                data-cursor="hover"
-              >
-                Resume
-                <ArrowDownToLine className="size-3.5" strokeWidth={2} />
-              </a>
+              <ResumeMenu
+                url={siteConfig.resumeUrl}
+                align="right"
+                className="hidden sm:inline-flex"
+                trigger={({ onClick, expanded, menuId }) => (
+                  <button
+                    type="button"
+                    onClick={onClick}
+                    aria-haspopup="menu"
+                    aria-expanded={expanded}
+                    aria-controls={expanded ? menuId : undefined}
+                    className="inline-flex h-10 items-center gap-2 rounded-full bg-fg px-4 text-[13px] font-medium text-ink-950 transition-colors hover:bg-white"
+                    data-cursor="hover"
+                  >
+                    Resume
+                    <ChevronDown
+                      className={cn('size-3.5 transition-transform duration-300', expanded && 'rotate-180')}
+                      strokeWidth={2}
+                    />
+                  </button>
+                )}
+              />
             )}
 
             {/* mobile toggle */}
@@ -246,13 +260,23 @@ export function Navbar() {
                 ))}
               </div>
               {siteConfig.resumeUrl && (
-                <a
-                  href={siteConfig.resumeUrl}
-                  download
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-fg text-sm font-medium text-ink-950"
-                >
-                  Download Resume <ArrowUpRight className="size-4" />
-                </a>
+                <div className="grid grid-cols-2 gap-3">
+                  <a
+                    href={siteConfig.resumeUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line text-sm font-medium text-fg"
+                  >
+                    <Eye className="size-4" /> View Resume
+                  </a>
+                  <a
+                    href={siteConfig.resumeUrl}
+                    download
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-fg text-sm font-medium text-ink-950"
+                  >
+                    <ArrowDownToLine className="size-4" /> Download
+                  </a>
+                </div>
               )}
             </motion.div>
           </motion.div>

@@ -23,39 +23,6 @@ export const categoryLabel = (id: ProjectCategory) =>
  */
 export const projects: Project[] = [
   {
-    slug: 'tekzar',
-    title: 'Tekzar',
-    category: 'mobile',
-    summary:
-      'A Flutter e-commerce app for agriculture — farming tools, machinery spares and farm inputs, ordered in a few taps.',
-    description:
-      'Tekzar is a one-stop marketplace for quality agricultural products and modern farming solutions, live on Google Play. I built the Flutter app end to end using a feature-first Clean Architecture, with BLoC for state management and Dio for networking, to keep the codebase modular and the app smooth and fast.',
-    tech: ['Flutter', 'Dart', 'BLoC', 'Dio', 'Clean Architecture', 'REST API'],
-    features: [
-      'Browse products by category — farming tools, machinery spares and more',
-      'Product search with sorting on listing screens',
-      'Favourites to save products for later',
-      'Cart with add-to-cart and buy-now flows',
-      'Order review with price summary and delivery address management',
-      'Feature-first Clean Architecture with BLoC state management',
-      'Dio networking layer for REST API integration',
-    ],
-    role: 'Sole Flutter developer — built the whole app from start to Play Store release.',
-    image: '/images/projects/tekzar.jpg',
-    preview: 'phone-shop',
-    accent: ['#1E2A5A', '#F07F2D'],
-    links: {
-      playStore: 'https://play.google.com/store/apps/details?id=com.tekzar.tekzar',
-    },
-    featured: true,
-    caseStudy: {
-      challenge:
-        'Farmers need a single, reliable place to find agricultural tools and inputs — and the app has to stay smooth on everyday Android phones.',
-      approach:
-        'Organise the code feature-first with Clean Architecture layers, drive every screen with BLoC, and centralise networking in Dio, so features stay independent and the UI stays responsive.',
-    },
-  },
-  {
     slug: 'four-plus',
     title: 'Four Plus',
     category: 'mobile',
@@ -87,6 +54,40 @@ export const projects: Project[] = [
         'Farmers, retailers and agri businesses need one place to source a wide range of farming supplies at fair prices, on the phones they already use.',
       approach:
         'Build on a feature-first Clean Architecture with BLoC and Dio for a modular, fast codebase, then polish the experience with animations and interactive transitions.',
+    },
+  },
+  {
+    slug: 'alo-team-chat',
+    title: 'ALO Team Chat',
+    category: 'mobile',
+    summary:
+      'A real-time Flutter chat app for ALO Info-tech staff, with direct chats, private team channels, quick replies, notifications and file sharing.',
+    description:
+      'ALO Team Chat is the internal messaging app employees at ALO Info-tech use to talk to each other. It is live on Google Play. I built the Flutter app on WebSockets, so messages, unread counts and chat lists update as soon as something changes. Direct chats and private team channels keep conversations organised. Push notifications, quick replies, file sharing, saved messages and notes cover the rest of a team’s day.',
+    tech: ['Flutter', 'Dart', 'WebSocket', 'Push Notifications', 'REST API'],
+    features: [
+      'Real-time messaging over WebSockets, with no refresh needed',
+      'Live chat list with unread counts and online status',
+      'Private channels for every team',
+      'Search conversations, with All, Unread, Mentions and Pinned filters',
+      'Quick replies to answer a message in one tap',
+      'Push notifications and an in-app Alerts tab',
+      'File sharing, with every shared file in one Files tab',
+      'Saved messages and personal notes',
+    ],
+    role: 'Flutter developer: built the app and its real-time chat features through to Play Store release.',
+    image: '/images/projects/alo-team-chat.jpg',
+    preview: 'phone-chat',
+    accent: ['#E8833A', '#B9531F'],
+    links: {
+      playStore: 'https://play.google.com/store/apps/details?id=alo.teamchat.app',
+    },
+    featured: true,
+    caseStudy: {
+      challenge:
+        'Employees need a fast, private way to reach each other and their teams at work. Messages and files have to arrive the moment they are sent.',
+      approach:
+        'Keep a persistent WebSocket connection for live messages, unread counts and chat-list updates. Add push notifications for when the app is in the background. Organise work into direct chats, team channels, files, saved messages and notes, so everything a team shares stays in one place.',
     },
   },
   {

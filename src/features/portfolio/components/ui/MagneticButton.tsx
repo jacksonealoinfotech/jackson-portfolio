@@ -28,6 +28,9 @@ interface Props {
   download?: boolean;
   external?: boolean;
   ariaLabel?: string;
+  /** For buttons that open a menu */
+  ariaExpanded?: boolean;
+  ariaControls?: string;
 }
 
 export function MagneticButton({
@@ -42,6 +45,8 @@ export function MagneticButton({
   download,
   external,
   ariaLabel,
+  ariaExpanded,
+  ariaControls,
 }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
   const reduce = usePrefersReducedMotion();
@@ -115,6 +120,9 @@ export function MagneticButton({
         className={classes}
         disabled={disabled}
         aria-label={ariaLabel}
+        aria-haspopup={ariaExpanded === undefined ? undefined : 'menu'}
+        aria-expanded={ariaExpanded}
+        aria-controls={ariaExpanded ? ariaControls : undefined}
         data-cursor="hover"
       >
         {inner}
