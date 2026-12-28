@@ -1,5 +1,5 @@
 import { ArrowDownToLine, ChevronDown, Eye } from 'lucide-react';
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
+import { AnimatePresence, motion, stagger, useMotionValueEvent, useScroll } from 'motion/react';
 import { type MouseEvent, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
@@ -24,7 +24,9 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
-  useMotionValueEvent(scrollY, 'change', (v) => { setScrolled(v > 24); });
+  useMotionValueEvent(scrollY, 'change', (v) => {
+    setScrolled(v > 24);
+  });
 
   // lock page + close on Escape while the mobile menu is open
   useEffect(() => {
@@ -37,15 +39,21 @@ export function Navbar() {
       }
     };
     window.addEventListener('keydown', onKey);
-    return () => { window.removeEventListener('keydown', onKey); };
+    return () => {
+      window.removeEventListener('keydown', onKey);
+    };
   }, [open, setLocked]);
 
   // close the menu if the viewport grows past the mobile breakpoint
   useEffect(() => {
     const mql = window.matchMedia('(min-width: 1024px)');
-    const onChange = () => mql.matches && setOpen(false);
+    const onChange = () => {
+      if (mql.matches) setOpen(false);
+    };
     mql.addEventListener('change', onChange);
-    return () => { mql.removeEventListener('change', onChange); };
+    return () => {
+      mql.removeEventListener('change', onChange);
+    };
   }, []);
 
   const go = (id: string) => (e: MouseEvent) => {
@@ -53,7 +61,9 @@ export function Navbar() {
     e.preventDefault();
     setOpen(false);
     // wait one frame so the lock is released before scrolling
-    requestAnimationFrame(() => { scrollTo(id); });
+    requestAnimationFrame(() => {
+      scrollTo(id);
+    });
   };
 
   const hrefFor = (id: string) => (onHome ? `#${id}` : `/#${id}`);
@@ -143,7 +153,10 @@ export function Navbar() {
                   >
                     Resume
                     <ChevronDown
-                      className={cn('size-3.5 transition-transform duration-300', expanded && 'rotate-180')}
+                      className={cn(
+                        'size-3.5 transition-transform duration-300',
+                        expanded && 'rotate-180',
+                      )}
                       strokeWidth={2}
                     />
                   </button>
@@ -155,7 +168,9 @@ export function Navbar() {
             <button
               ref={toggleRef}
               type="button"
-              onClick={() => { setOpen((o) => !o); }}
+              onClick={() => {
+                setOpen((o) => !o);
+              }}
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
@@ -184,6 +199,7 @@ export function Navbar() {
         {open && (
           <motion.div
             id="mobile-menu"
+            // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- animated panel with its own open/close handling
             role="dialog"
             aria-modal="true"
             aria-label="Site navigation"
@@ -208,7 +224,7 @@ export function Navbar() {
               animate="show"
               variants={{
                 hidden: {},
-                show: { transition: { staggerChildren: 0.05, delayChildren: 0.2 } },
+                show: { transition: { delayChildren: stagger(0.05, { startDelay: 0.2 }) } },
               }}
             >
               {navItems.map((item, i) => (

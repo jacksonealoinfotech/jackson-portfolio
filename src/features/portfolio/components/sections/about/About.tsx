@@ -84,7 +84,7 @@ export function About() {
                   >
                     <dt className="text-xs leading-snug text-muted">{s.label}</dt>
                     <dd className="text-4xl leading-none font-semibold tracking-[-0.04em] tabular-nums md:text-5xl">
-                      <CountUp value={s.value!} suffix={s.suffix} />
+                      <CountUp value={s.value ?? 0} suffix={s.suffix} />
                     </dd>
                   </Reveal>
                 ))}

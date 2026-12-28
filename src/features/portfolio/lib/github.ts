@@ -23,6 +23,28 @@ export interface GitHubData {
   calendar: { total: number; weeks: ContributionDay[][] } | null;
 }
 
+/** The parts of the GitHub REST responses used here. */
+interface ProfileResponse {
+  login: string;
+  name: string | null;
+  avatar_url: string;
+  bio: string | null;
+  public_repos: number;
+  followers: number;
+  html_url: string;
+}
+
+interface RepoResponse {
+  name: string;
+  description: string | null;
+  language: string | null;
+  html_url: string;
+  stargazers_count: number;
+  topics?: string[];
+  fork: boolean;
+  archived: boolean;
+}
+
 const LANG_COLORS: Record<string, string> = {
   TypeScript: '#3178C6',
   JavaScript: '#F1E05A',
@@ -60,17 +82,8 @@ export async function getGitHubData(): Promise<GitHubData | null> {
     ]);
     if (!profileRes.ok || !reposRes.ok) return null;
 
-    const p = await profileRes.json();
-    const raw: Array<{
-      name: string;
-      description: string | null;
-      language: string | null;
-      html_url: string;
-      stargazers_count: number;
-      topics?: string[];
-      fork: boolean;
-      archived: boolean;
-    }> = await reposRes.json();
+    const p = (await profileRes.json()) as ProfileResponse;
+    const raw = (await reposRes.json()) as RepoResponse[];
 
     const repos: RepoHighlight[] = raw
       .filter((r) => !r.fork && !r.archived && !HIDDEN_REPOS.has(r.name))

@@ -10,7 +10,7 @@ interface Snippet {
   code: string;
 }
 
-const SNIPPETS: Snippet[] = [
+const SNIPPETS: [Snippet, ...Snippet[]] = [
   {
     file: 'project_card.dart',
     lang: 'dart',
@@ -75,7 +75,7 @@ export function CodeTyper({ className }: { className?: string }) {
   const inView = useInView(ref, { margin: '-10% 0px' });
   const [index, setIndex] = useState(0);
   const [count, setCount] = useState(0);
-  const snippet = SNIPPETS[index] ?? SNIPPETS[0]!;
+  const snippet = SNIPPETS[index] ?? SNIPPETS[0];
   const total = snippet.code.length;
   const lines = useMemo(
     () => snippet.code.split('\n').map((l) => tokenize(l, snippet.lang)),
@@ -85,7 +85,9 @@ export function CodeTyper({ className }: { className?: string }) {
   useEffect(() => {
     if (!inView) return;
     if (reduce) {
-      const t = setTimeout(() => { setCount(total); }, 0);
+      const t = setTimeout(() => {
+        setCount(total);
+      }, 0);
       const n = setTimeout(() => {
         setIndex((i) => (i + 1) % SNIPPETS.length);
       }, 6000);
@@ -96,14 +98,20 @@ export function CodeTyper({ className }: { className?: string }) {
     }
     if (count < total) {
       // type in small bursts so it feels human
-      const t = setTimeout(() => { setCount((c) => Math.min(total, c + 2)); }, 26);
-      return () => { clearTimeout(t); };
+      const t = setTimeout(() => {
+        setCount((c) => Math.min(total, c + 2));
+      }, 26);
+      return () => {
+        clearTimeout(t);
+      };
     }
     const t = setTimeout(() => {
       setCount(0);
       setIndex((i) => (i + 1) % SNIPPETS.length);
     }, 2800);
-    return () => { clearTimeout(t); };
+    return () => {
+      clearTimeout(t);
+    };
   }, [count, total, inView, reduce]);
 
   // which part of each line has been "typed" so far

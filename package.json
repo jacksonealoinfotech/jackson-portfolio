@@ -1,8 +1,8 @@
 {
-  "name": "react-enterprise-starter",
+  "name": "jackson-portfolio",
   "private": true,
   "version": "1.0.0",
-  "description": "Enterprise-grade, scalable, production-ready React + TypeScript starter template.",
+  "description": "Portfolio of Jackson, a software developer working with Flutter, React, Next.js and FastAPI.",
   "type": "module",
   "scripts": {
     "dev": "vite",

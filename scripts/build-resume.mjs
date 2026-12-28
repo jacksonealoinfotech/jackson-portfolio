@@ -17,4 +17,4 @@ await page.goto(pathToFileURL(source).href, { waitUntil: 'load' });
 await page.pdf({ path: output, format: 'A4', printBackground: true, preferCSSPageSize: true });
 await browser.close();
 
-console.log(`Resume written to ${path.relative(root, output)}`);
+process.stdout.write(`Resume written to ${path.relative(root, output)}\n`);

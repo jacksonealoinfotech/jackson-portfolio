@@ -41,9 +41,9 @@ export const siteConfig = {
   location: 'Nagercoil, Tamil Nadu, India',
   timezone: 'IST (UTC+5:30)',
   availability: {
-    available: true, // ✏️ toggles the green status dot
-    label: 'Available for new projects',
-    unavailableLabel: 'Currently booked — say hi anyway',
+    available: true as boolean, // ✏️ toggles the green status dot
+    label: 'Open to Flutter & software developer roles',
+    unavailableLabel: 'Not looking right now — say hi anyway',
   },
   /** Put your CV at /public/resume.pdf, or set this to null to hide the buttons. */
   resumeUrl: '/Jackson-Flutter-Developer-Resume.pdf' as string | null,
@@ -56,7 +56,7 @@ export const siteConfig = {
      * Live GitHub data is fetched only when this is true AND the username is real.
      * Set GITHUB_TOKEN in .env.local to also show the contribution calendar.
      */
-    live: true,
+    live: true as boolean,
   },
   keywords: [
     'Software Developer',

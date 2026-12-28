@@ -6,6 +6,7 @@ import { useIntro } from '@/features/portfolio/lib/intro';
 import { EASE_IN_OUT, EASE_OUT } from '@/features/portfolio/lib/motion';
 
 const DURATION = 1700; // ms for the 0 → 100 count
+const YEAR = new Date().getFullYear();
 const STACK = ['Flutter', 'React', 'Next.js', 'FastAPI'];
 
 /**
@@ -71,7 +72,7 @@ export function Preloader() {
           >
             <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.2em] text-muted uppercase">
               <span>{siteConfig.role}</span>
-              <span>Portfolio · {new Date().getFullYear()}</span>
+              <span>Portfolio · {YEAR}</span>
             </div>
 
             <div className="flex flex-col items-center">
@@ -115,9 +116,7 @@ export function Preloader() {
                 <span className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">
                   Loading experience
                 </span>
-                <span
-                  className="font-mono text-[clamp(2.5rem,8vw,6rem)] leading-none font-medium tabular-nums tracking-tight"
-                >
+                <span className="font-mono text-[clamp(2.5rem,8vw,6rem)] leading-none font-medium tabular-nums tracking-tight">
                   {String(count).padStart(3, '0')}
                 </span>
               </div>

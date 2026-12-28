@@ -160,6 +160,7 @@ export function TechSphere({ items, className }: { items: SphereItem[]; classNam
     <div
       ref={wrapRef}
       className={cn('relative touch-pan-y select-none', className)}
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- composite of HTML labels, not an image file
       role="img"
       aria-label={`Technologies: ${items.map((i) => i.name).join(', ')}`}
     >

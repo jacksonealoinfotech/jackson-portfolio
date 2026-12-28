@@ -6,6 +6,7 @@ import { Reveal } from '@/features/portfolio/components/ui/Reveal';
 import { SplitText } from '@/features/portfolio/components/ui/SplitText';
 import { Spotlight } from '@/features/portfolio/components/visuals/Spotlight';
 import { siteConfig, socialLinks } from '@/features/portfolio/config/site';
+import { testimonials } from '@/features/portfolio/data/content';
 
 import { ContactForm } from './ContactForm';
 
@@ -27,7 +28,7 @@ export function Contact() {
       <div className="container-page section-pad">
         <Reveal y={12} className="mb-8 flex flex-wrap items-center gap-4">
           <span className="label-mono flex items-center gap-3 text-muted">
-            <span className="text-violet-soft">10</span>
+            <span className="text-violet-soft">{testimonials.length > 0 ? '10' : '09'}</span>
             <span className="h-px w-10 bg-line-strong" />
             Contact
           </span>

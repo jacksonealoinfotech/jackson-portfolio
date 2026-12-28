@@ -20,8 +20,12 @@ export const experience: TimelineEntry[] = [
       'Manage state with BLoC and networking with Dio',
       'Apply OWASP Mobile security practices',
     ],
-    contributions: ['Shipped Four Plus, an agri-commerce app live on Google Play'],
-    tech: ['Flutter', 'Dart', 'BLoC', 'Dio', 'Clean Architecture'],
+    contributions: [
+      'Shipped Four Plus, an agri-commerce app live on Google Play',
+      'Built ALO Team Chat, the company’s internal real-time messaging app, on WebSockets and published it on Google Play',
+      'Built ALO Library, a library app for students, live on Google Play',
+    ],
+    tech: ['Flutter', 'Dart', 'BLoC', 'Dio', 'WebSocket', 'Clean Architecture'],
   },
   {
     kind: 'work',
@@ -44,14 +48,11 @@ export const experience: TimelineEntry[] = [
     organization: 'Self-employed',
     duration: 'Jun 2024 — May 2025',
     location: 'Nagercoil, Tamil Nadu',
-    summary:
-      'Built Sea Shop, a multi-vendor e-commerce mobile app published on Google Play.',
+    summary: 'Worked independently on Flutter mobile app development.',
     responsibilities: [
-      'Separate modules for users, sellers and delivery partners',
-      'Phone number OTP verification and OAuth sign-in',
-      'Real-time data with Cloud Firestore',
+      'Built mobile app features with Flutter and Dart',
+      'Integrated Firebase services, including authentication and Cloud Firestore',
     ],
-    contributions: ['Published Sea Shop on Google Play'],
     tech: ['Flutter', 'Dart', 'Cloud Firestore', 'OAuth', 'Firebase'],
   },
 ];

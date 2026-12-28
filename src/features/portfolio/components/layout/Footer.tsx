@@ -6,9 +6,9 @@ import { SectionLink } from '../ui/SectionLink';
 import { BackToTop } from './BackToTop';
 import { Logo } from './Logo';
 
-export function Footer() {
-  const year = new Date().getFullYear();
+const year = new Date().getFullYear();
 
+export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-line bg-ink-950">
       {/* subtle animated background */}

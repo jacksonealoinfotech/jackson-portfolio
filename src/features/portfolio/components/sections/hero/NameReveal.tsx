@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { motion, stagger } from 'motion/react';
 import type { CSSProperties } from 'react';
 
 import { EASE_OUT } from '@/features/portfolio/lib/motion';
@@ -11,7 +11,7 @@ const GRADIENT = 'linear-gradient(100deg, #f5f5f7 0%, #c4b5fd 55%, #7dd3fc 100%)
  * because background-clip:text is unreliable across transformed children.
  */
 export function NameReveal({ first, last }: { first: string; last: string }) {
-  const lastChars = [...last];
+  const lastChars = Array.from(last);
 
   const letter = (ch: string, i: number, style?: CSSProperties) => (
     <span key={i} className="inline-block overflow-hidden pb-[0.1em] -mb-[0.1em] align-bottom">
@@ -54,12 +54,12 @@ export function NameReveal({ first, last }: { first: string; last: string }) {
       animate="show"
       variants={{
         hidden: {},
-        show: { transition: { staggerChildren: 0.045, delayChildren: 0.25 } },
+        show: { transition: { delayChildren: stagger(0.045, { startDelay: 0.25 }) } },
       }}
       className="block"
     >
       <span className="block">
-        {[...first].map((c, i) => letter(c, i))}
+        {Array.from(first).map((c, i) => letter(c, i))}
         {!last && dot}
       </span>
       {last && (

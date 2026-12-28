@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
+import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { type PointerEvent, useEffect, useState } from 'react';
 
 import { useFinePointer, usePrefersReducedMotion } from '@/features/portfolio/hooks/useMediaQuery';
@@ -29,10 +29,7 @@ export function HeroVisual() {
   const rotY = useSpring(useTransform(mx, [-0.5, 0.5], [-12, 12]), { stiffness: 120, damping: 20 });
   const glareX = useTransform(mx, [-0.5, 0.5], ['20%', '80%']);
   const glareY = useTransform(my, [-0.5, 0.5], ['10%', '90%']);
-  const glare = useTransform(
-    [glareX, glareY],
-    ([x, y]) => `radial-gradient(circle at ${x} ${y}, rgba(255,255,255,0.07), transparent 50%)`,
-  );
+  const glare = useMotionTemplate`radial-gradient(circle at ${glareX} ${glareY}, rgba(255,255,255,0.07), transparent 50%)`;
 
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     if (!interactive) return;
@@ -194,8 +191,12 @@ function Terminal() {
 
   useEffect(() => {
     if (reduce) return;
-    const id = setInterval(() => { setTick((t) => t + 1); }, 1800);
-    return () => { clearInterval(id); };
+    const id = setInterval(() => {
+      setTick((t) => t + 1);
+    }, 1800);
+    return () => {
+      clearInterval(id);
+    };
   }, [reduce]);
 
   const rows = Array.from({ length: 3 }, (_, i) => {

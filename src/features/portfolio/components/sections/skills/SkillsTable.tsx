@@ -20,10 +20,9 @@ export function SkillsTable() {
   return (
     <div className="mt-16 grid gap-6 lg:mt-20 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] lg:gap-10">
       {/* legend / filter */}
-      <div
-        role="group"
+      <fieldset
         aria-label="Filter skills by category"
-        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 lg:content-start"
+        className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-1 lg:content-start"
       >
         {skillCategories.map((c, i) => {
           const st = CATEGORY_STYLE[c.id];
@@ -33,7 +32,9 @@ export function SkillsTable() {
               key={c.id}
               type="button"
               aria-pressed={active}
-              onClick={() => { setSelected(active ? null : c.id); }}
+              onClick={() => {
+                setSelected(active ? null : c.id);
+              }}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -76,7 +77,7 @@ export function SkillsTable() {
             ? `Showing ${skillCategories.find((c) => c.id === selected)?.title}`
             : 'Select a group to highlight it'}
         </p>
-      </div>
+      </fieldset>
 
       {/* periodic grid */}
       <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 md:grid-cols-6 xl:grid-cols-6 2xl:grid-cols-8">

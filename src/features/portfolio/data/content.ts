@@ -35,14 +35,14 @@ export const about = {
  * ✏️ `null` hides a stat — set real numbers, never estimates.
  */
 /** Totals across all completed work, including projects not showcased below. */
-const completed = { flutter: 6, react: 3, next: 2 };
+const completed = { flutter: 7, react: 3, next: 1 };
 
 export const stats: Stat[] = [
   { label: 'Projects completed', value: completed.flutter + completed.react + completed.next },
   { label: 'Flutter apps', value: completed.flutter },
   { label: 'React & Next.js sites', value: completed.react + completed.next },
   { label: 'Technologies', value: allSkills.length, suffix: '+' },
-]
+];
 
 /* ───────────────────────── Services ───────────────────────── */
 export const services: Service[] = [
@@ -175,6 +175,6 @@ export const contributions: Contribution[] = [];
 /* ───────────────────────── Testimonials ───────────────────────── */
 /**
  * ✏️ Only add genuine testimonials (with permission). While this list is
- * empty the section shows an invitation instead of fake reviews.
+ * empty the whole section is hidden.
  */
 export const testimonials: Testimonial[] = [];

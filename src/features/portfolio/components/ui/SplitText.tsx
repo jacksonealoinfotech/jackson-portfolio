@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { motion, stagger as staggerBy } from 'motion/react';
 import { Fragment } from 'react';
 
 import { EASE_OUT, viewportOnce } from '@/features/portfolio/lib/motion';
@@ -34,7 +34,6 @@ export function SplitText({
   const Tag = motion[as] as typeof motion.h2;
   const plain = text.replace(/\*/g, '').replace(/\n/g, ' ');
   const lines = text.split('\n');
-  let i = 0;
 
   const trigger = immediate ? { animate: 'show' } : { whileInView: 'show', viewport: viewportOnce };
 
@@ -47,7 +46,7 @@ export function SplitText({
       {...trigger}
       variants={{
         hidden: {},
-        show: { transition: { staggerChildren: stagger, delayChildren: delay } },
+        show: { transition: { delayChildren: staggerBy(stagger, { startDelay: delay }) } },
       }}
     >
       {lines.map((line, li) => (
@@ -56,10 +55,10 @@ export function SplitText({
           {line
             .split(' ')
             .filter(Boolean)
-            .map((word) => {
+            .map((word, wi) => {
               const em = word.startsWith('*') || word.endsWith('*');
               const clean = word.replace(/\*/g, '');
-              const key = `${li}-${i++}`;
+              const key = `${li}-${wi}`;
               return (
                 <Fragment key={key}>
                   <span

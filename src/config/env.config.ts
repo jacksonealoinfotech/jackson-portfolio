@@ -6,7 +6,7 @@ const booleanStringSchema = z
   .transform((val) => val === 'true');
 
 const envSchema = z.object({
-  VITE_APP_NAME: z.string().min(1).default('React Enterprise Starter'),
+  VITE_APP_NAME: z.string().min(1).default('Jackson Portfolio'),
   VITE_APP_VERSION: z.string().min(1).default('1.0.0'),
   VITE_APP_ENV: z.enum(['development', 'staging', 'production', 'test']).default('development'),
   VITE_API_BASE_URL: z

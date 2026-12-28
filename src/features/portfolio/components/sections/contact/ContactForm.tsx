@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Mail } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { type SubmitEvent, useId, useState } from 'react';
 
@@ -42,6 +42,7 @@ export function ContactForm() {
     setErrors(validateContact(values));
   };
 
+  const whatsappHref = whatsappLink(enquiryText(values));
   const mailto = `mailto:${siteConfig.email}?subject=${encodeURIComponent(values.subject || 'Project enquiry')}&body=${encodeURIComponent(
     values.message ? `${values.message}\n\n— ${values.name}` : '',
   )}`;
@@ -58,11 +59,17 @@ export function ContactForm() {
     }
     // Bots fill the hidden honeypot field: pretend success, send nothing.
     if (!values.company) {
-      window.open(whatsappLink(enquiryText(values)), '_blank', 'noopener,noreferrer');
+      window.open(whatsappHref, '_blank', 'noopener,noreferrer');
     }
+    // Keep the draft: we can't tell whether WhatsApp opened or the message was actually sent.
     setSent(true);
+  }
+
+  function startOver() {
     setValues(EMPTY);
+    setErrors({});
     setTouched({});
+    setSent(false);
   }
 
   return (
@@ -76,6 +83,7 @@ export function ContactForm() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6, ease: EASE_OUT }}
             className="flex min-h-[34rem] flex-col items-center justify-center text-center"
+            // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- <output> cannot contain headings
             role="status"
           >
             <motion.span
@@ -84,35 +92,43 @@ export function ContactForm() {
               transition={{ type: 'spring', stiffness: 260, damping: 18, delay: 0.15 }}
               className="grid size-16 place-items-center rounded-full bg-emerald-400/15 text-emerald-400 ring-1 ring-emerald-400/40"
             >
-              <Check className="size-7" strokeWidth={2.25} />
+              <WhatsAppIcon className="size-7" />
             </motion.span>
-            <h3 className="mt-6 text-3xl font-semibold tracking-[-0.03em]">Opening WhatsApp…</h3>
+            <h3 className="mt-6 text-3xl font-semibold tracking-[-0.03em]">One more step</h3>
             <p className="mt-3 max-w-sm leading-relaxed text-muted">
-              Your message is ready in WhatsApp — just hit send. If it didn&apos;t open,{' '}
+              Your message isn&apos;t sent until you press send in WhatsApp. If it didn&apos;t open,{' '}
               <a
-                href={siteConfig.whatsapp}
+                href={whatsappHref}
                 target="_blank"
                 rel="noreferrer noopener"
                 className="text-fg underline underline-offset-4 hover:text-sky"
               >
-                chat here
+                open it again
               </a>{' '}
               or email{' '}
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="text-fg underline underline-offset-4 hover:text-sky"
-              >
+              <a href={mailto} className="text-fg underline underline-offset-4 hover:text-sky">
                 {siteConfig.email}
               </a>
               .
             </p>
-            <button
-              type="button"
-              onClick={() => { setSent(false); }}
-              className="mt-8 text-sm text-muted underline decoration-line-strong underline-offset-4 hover:text-fg"
-            >
-              Send another message
-            </button>
+            <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm text-muted">
+              <button
+                type="button"
+                onClick={() => {
+                  setSent(false);
+                }}
+                className="underline decoration-line-strong underline-offset-4 hover:text-fg"
+              >
+                Edit message
+              </button>
+              <button
+                type="button"
+                onClick={startOver}
+                className="underline decoration-line-strong underline-offset-4 hover:text-fg"
+              >
+                Start a new message
+              </button>
+            </div>
           </motion.div>
         ) : (
           <motion.form
@@ -173,7 +189,9 @@ export function ContactForm() {
                   autoComplete="off"
                   name="company"
                   value={values.company}
-                  onChange={(e) => { set('company')(e.target.value); }}
+                  onChange={(e) => {
+                    set('company')(e.target.value);
+                  }}
                 />
               </label>
             </div>
@@ -245,7 +263,9 @@ function Field({
     name,
     value,
     placeholder: label,
-    onChange: (e: { target: { value: string } }) => { onChange(e.target.value); },
+    onChange: (e: { target: { value: string } }) => {
+      onChange(e.target.value);
+    },
     onBlur,
     'aria-invalid': Boolean(error),
     'aria-describedby': error ? errId : undefined,

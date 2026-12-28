@@ -73,6 +73,7 @@ export function ProjectModal({
           />
           <motion.div
             ref={panelRef}
+            // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- animated panel with its own focus handling
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
