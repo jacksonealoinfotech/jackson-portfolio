@@ -34,6 +34,9 @@ const LANG_COLORS: Record<string, string> = {
   CSS: '#563D7C',
 };
 
+/** Public repos to leave out of the GitHub section. */
+const HIDDEN_REPOS = new Set(['cineflorafilms', 'valentine_portfolio']);
+
 const isConfigured = () =>
   siteConfig.github.live &&
   siteConfig.github.username &&
@@ -70,7 +73,7 @@ export async function getGitHubData(): Promise<GitHubData | null> {
     }> = await reposRes.json();
 
     const repos: RepoHighlight[] = raw
-      .filter((r) => !r.fork && !r.archived)
+      .filter((r) => !r.fork && !r.archived && !HIDDEN_REPOS.has(r.name))
       .sort((a, b) => b.stargazers_count - a.stargazers_count)
       .slice(0, 6)
       .map((r) => ({

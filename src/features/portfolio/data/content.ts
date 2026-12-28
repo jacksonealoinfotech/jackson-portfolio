@@ -152,22 +152,6 @@ export const aiPrinciples = [
 /** Shown when the live GitHub API is unavailable (e.g. rate-limited). */
 export const repoHighlights: RepoHighlight[] = [
   {
-    name: 'cineflorafilms',
-    description: 'SEO-first Next.js website for a Tamil wedding photography and cinema studio.',
-    language: 'TypeScript',
-    languageColor: '#3178C6',
-    href: 'https://github.com/jacksonealoinfotech/cineflorafilms',
-    topics: ['nextjs', 'seo', 'client-work'],
-  },
-  {
-    name: 'valentine_portfolio',
-    description: 'React portfolio website for a brand strategist and UX researcher.',
-    language: 'TypeScript',
-    languageColor: '#3178C6',
-    href: 'https://github.com/jacksonealoinfotech/valentine_portfolio',
-    topics: ['react', 'portfolio', 'client-work'],
-  },
-  {
     name: 'next-base-template',
     description: 'Next.js base template for starting new projects.',
     language: 'TypeScript',

@@ -19,7 +19,7 @@ export function Projects() {
           index="03"
           eyebrow="Selected work"
           title={"Things I've *Built*"}
-          description="A selection from 11 completed projects — 6 Flutter apps and 5 React & Next.js websites. Each one a different problem, from architecture to the last pixel. Open any project for the full case study."
+          description="A selection from 12 completed projects — 6 Flutter apps and 6 React & Next.js websites. Each one a different problem, from architecture to the last pixel. Open any project for the full case study."
         />
         <ProjectsShowcase />
       </div>
