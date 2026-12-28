@@ -43,9 +43,7 @@ export function Experience() {
               <p className="mt-1 text-xs text-muted">Roles</p>
             </div>
             <div>
-              <p className="text-4xl font-semibold tracking-[-0.04em]">
-                {yearsBuilding}+
-              </p>
+              <p className="text-4xl font-semibold tracking-[-0.04em]">{yearsBuilding}+</p>
               <p className="mt-1 text-xs text-muted">Years building apps</p>
             </div>
           </Reveal>

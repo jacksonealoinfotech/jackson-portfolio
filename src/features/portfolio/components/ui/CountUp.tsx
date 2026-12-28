@@ -21,7 +21,9 @@ export function CountUp({ value, suffix = '' }: { value: number; suffix?: string
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (v) => (el.textContent = `${Math.round(v)}${suffix}`),
     });
-    return () => { controls.stop(); };
+    return () => {
+      controls.stop();
+    };
   }, [inView, value, suffix, reduce]);
 
   return (

@@ -40,5 +40,5 @@ export function SocialIcon({ name, ...props }: { name: SocialKey } & SVGProps<SV
   if (name === 'github') return <GitHubIcon {...props} />;
   if (name === 'linkedin') return <LinkedInIcon {...props} />;
   if (name === 'whatsapp') return <WhatsAppIcon {...props} />;
-  return <Mail {...(props)} strokeWidth={1.75} />;
+  return <Mail {...props} strokeWidth={1.75} />;
 }

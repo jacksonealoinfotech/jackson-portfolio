@@ -31,7 +31,9 @@ export function Spotlight({
         el.style.setProperty('--o', '1');
       });
     };
-    const onLeave = () => { el.style.setProperty('--o', '0'); };
+    const onLeave = () => {
+      el.style.setProperty('--o', '0');
+    };
     parent.addEventListener('pointermove', onMove);
     parent.addEventListener('pointerleave', onLeave);
     return () => {

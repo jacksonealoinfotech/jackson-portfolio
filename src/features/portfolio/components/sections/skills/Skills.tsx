@@ -83,7 +83,11 @@ export function Skills() {
                         initial={{ opacity: 0, y: 10, scale: 0.9 }}
                         whileInView={{ opacity: 1, y: 0, scale: 1 }}
                         viewport={{ once: true, margin: '-40px' }}
-                        transition={{ delay: 0.1 + gi * 0.25 + i * 0.05, duration: 0.6, ease: EASE_OUT }}
+                        transition={{
+                          delay: 0.1 + gi * 0.25 + i * 0.05,
+                          duration: 0.6,
+                          ease: EASE_OUT,
+                        }}
                         className="rounded-full border border-line bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-fg/90"
                       >
                         {t}

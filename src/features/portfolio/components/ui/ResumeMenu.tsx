@@ -43,13 +43,21 @@ export function ResumeMenu({ url, trigger, align = 'left', className }: Props) {
     };
   }, [open]);
 
-  const close = () => { setOpen(false); };
+  const close = () => {
+    setOpen(false);
+  };
   const item =
     'flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-fg transition-colors hover:bg-white/[0.08] focus-visible:bg-white/[0.08] focus-visible:outline-none';
 
   return (
     <div ref={ref} className={cn('relative inline-flex', className)}>
-      {trigger({ onClick: () => { setOpen((o) => !o); }, expanded: open, menuId })}
+      {trigger({
+        onClick: () => {
+          setOpen((o) => !o);
+        },
+        expanded: open,
+        menuId,
+      })}
 
       <AnimatePresence>
         {open && (

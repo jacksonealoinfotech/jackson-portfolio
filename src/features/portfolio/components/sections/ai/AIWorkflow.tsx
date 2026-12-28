@@ -23,8 +23,12 @@ export function AIWorkflow() {
   // gently cycle through capabilities while visible and not being explored
   useEffect(() => {
     if (!inView || paused || reduce) return;
-    const id = setInterval(() => { setActive((a) => (a + 1) % aiCapabilities.length); }, 3200);
-    return () => { clearInterval(id); };
+    const id = setInterval(() => {
+      setActive((a) => (a + 1) % aiCapabilities.length);
+    }, 3200);
+    return () => {
+      clearInterval(id);
+    };
   }, [inView, paused, reduce]);
 
   const sats = aiCapabilities.map((_, i) => {
@@ -50,8 +54,12 @@ export function AIWorkflow() {
         <div
           ref={ref}
           className="mt-16 grid gap-10 lg:mt-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14"
-          onMouseEnter={() => { setPaused(true); }}
-          onMouseLeave={() => { setPaused(false); }}
+          onMouseEnter={() => {
+            setPaused(true);
+          }}
+          onMouseLeave={() => {
+            setPaused(false);
+          }}
         >
           {/* diagram */}
           <Reveal className="relative overflow-hidden rounded-[1.75rem] border border-line bg-ink-900/50">
@@ -164,7 +172,9 @@ export function AIWorkflow() {
                     stroke={i === active ? 'rgba(56,189,248,0.35)' : 'rgba(255,255,255,0.2)'}
                     strokeWidth={i === active ? 8 : 1}
                     style={{ transition: 'all 0.5s cubic-bezier(0.16,1,0.3,1)', cursor: 'pointer' }}
-                    onMouseEnter={() => { setActive(i); }}
+                    onMouseEnter={() => {
+                      setActive(i);
+                    }}
                   />
                 </g>
               ))}
@@ -278,9 +288,15 @@ export function AIWorkflow() {
                 <li key={c.title} className="border-b border-line">
                   <button
                     type="button"
-                    onMouseEnter={() => { setActive(i); }}
-                    onFocus={() => { setActive(i); }}
-                    onClick={() => { setActive(i); }}
+                    onMouseEnter={() => {
+                      setActive(i);
+                    }}
+                    onFocus={() => {
+                      setActive(i);
+                    }}
+                    onClick={() => {
+                      setActive(i);
+                    }}
                     aria-pressed={i === active}
                     className="group flex w-full items-center gap-5 py-4 text-left"
                     data-cursor="hover"

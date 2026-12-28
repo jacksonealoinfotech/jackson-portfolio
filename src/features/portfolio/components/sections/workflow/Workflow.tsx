@@ -60,7 +60,9 @@ function HorizontalTrack() {
   useLayoutEffect(() => {
     const track = trackRef.current;
     if (!track) return;
-    const measure = () => { setDistance(Math.max(0, track.scrollWidth - window.innerWidth)); };
+    const measure = () => {
+      setDistance(Math.max(0, track.scrollWidth - window.innerWidth));
+    };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(track);

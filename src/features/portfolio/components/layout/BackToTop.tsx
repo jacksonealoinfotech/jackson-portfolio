@@ -12,7 +12,9 @@ export function BackToTop() {
   return (
     <button
       type="button"
-      onClick={() => { scrollTo(0); }}
+      onClick={() => {
+        scrollTo(0);
+      }}
       className="group relative grid size-24 place-items-center rounded-full text-muted transition-colors hover:text-fg"
       aria-label="Back to top"
       data-cursor="hover"

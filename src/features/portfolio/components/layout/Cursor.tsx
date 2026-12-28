@@ -33,13 +33,18 @@ export function Cursor() {
       const hit = t?.closest<HTMLElement>(
         "[data-cursor], a, button, [role='button'], input, textarea, select, label",
       );
-      if (!hit) { setState('default'); return; }
+      if (!hit) {
+        setState('default');
+        return;
+      }
       const kind = hit.dataset.cursor;
       if (kind === 'view') setState('view');
       else if (hit.matches('input, textarea')) setState('text');
       else setState('hover');
     };
-    const leave = () => { setVisible(false); };
+    const leave = () => {
+      setVisible(false);
+    };
 
     window.addEventListener('pointermove', move, { passive: true });
     document.addEventListener('pointerleave', leave);

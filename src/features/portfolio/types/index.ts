@@ -44,7 +44,12 @@ export type ProjectCategory = 'mobile' | 'web' | 'backend' | 'fullstack';
 
 /** Which built-in mockup to draw when no screenshot is provided */
 export type PreviewKind =
-  'phone-library' | 'phone-chat' | 'phone-shop' | 'browser-dashboard' | 'browser-landing' | 'terminal-api';
+  | 'phone-library'
+  | 'phone-chat'
+  | 'phone-shop'
+  | 'browser-dashboard'
+  | 'browser-landing'
+  | 'terminal-api';
 
 export interface Project {
   slug: string;

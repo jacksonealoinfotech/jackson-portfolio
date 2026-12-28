@@ -21,8 +21,12 @@ function ScrollManager() {
     }
     const id = decodeURIComponent(hash.slice(1));
     // wait for the new route to paint before scrolling to the section
-    const frame = requestAnimationFrame(() => { scrollTo(id); });
-    return () => { cancelAnimationFrame(frame); };
+    const frame = requestAnimationFrame(() => {
+      scrollTo(id);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+    };
   }, [pathname, hash, scrollTo]);
 
   return null;

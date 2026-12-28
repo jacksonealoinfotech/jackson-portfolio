@@ -1,13 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
-import {
-  type MouseEvent,
-  type PointerEvent,
-  useCallback,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import { type MouseEvent, type PointerEvent, useCallback, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { ProjectModal } from '@/features/portfolio/components/project/ProjectModal';
@@ -39,7 +32,9 @@ export function ProjectsShowcase() {
 
   const list = filter === 'all' ? projects : projects.filter((p) => p.category === filter);
   const open = projects.find((p) => p.slug === openSlug) ?? null;
-  const close = useCallback(() => { setOpenSlug(null); }, []);
+  const close = useCallback(() => {
+    setOpenSlug(null);
+  }, []);
 
   return (
     <>
@@ -59,7 +54,9 @@ export function ProjectsShowcase() {
                 aria-selected={active}
                 aria-controls="project-list"
                 type="button"
-                onClick={() => { setFilter(f.id); }}
+                onClick={() => {
+                  setFilter(f.id);
+                }}
                 className={cn(
                   'relative flex h-10 items-center gap-2 rounded-full px-4 text-sm whitespace-nowrap transition-colors duration-300',
                   active ? 'text-ink-950' : 'text-muted hover:text-fg',
@@ -185,8 +182,7 @@ function ProjectCard({
           onPointerMove={onTilt}
           onPointerLeave={resetTilt}
           style={{
-            transform:
-              'perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))',
+            transform: 'perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))',
             transition: 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
           }}
           aria-label={`Open case study: ${project.title}`}
@@ -303,7 +299,9 @@ function ProjectCard({
 
           <button
             type="button"
-            onClick={() => { onOpen(project.slug); }}
+            onClick={() => {
+              onOpen(project.slug);
+            }}
             className="mt-6 inline-flex items-center gap-3 text-sm font-medium"
             data-cursor="hover"
           >

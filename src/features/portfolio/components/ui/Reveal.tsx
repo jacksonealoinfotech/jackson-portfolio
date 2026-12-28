@@ -1,4 +1,4 @@
-import { type HTMLMotionProps,motion } from 'motion/react';
+import { type HTMLMotionProps, motion } from 'motion/react';
 
 import { EASE_OUT, viewportOnce } from '@/features/portfolio/lib/motion';
 
